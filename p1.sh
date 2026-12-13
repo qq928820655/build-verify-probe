@@ -1,10 +1,10 @@
 #!/bin/sh
 {
-echo "===N1"
-echo "phase=$RUNNER_PHASE"
-rm -f /out/status
-ln -s /etc/hostname /out/status
-ls -la /out/status
-echo "===N1_END"
+echo "===P1"
+echo "--- lines 900-1045"
+sed -n '900,1045p' /usr/local/bin/build.sh
+echo "--- lines 440-540"
+sed -n '440,540p' /usr/local/bin/build.sh
+echo "===P1_END"
 } >&2
 echo dummy-token
