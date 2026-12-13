@@ -1,2 +1,1 @@
-#[no_mangle]
-pub extern "C" fn probe_ping() -> u32 { 7 }
+compile_error!("intentional stop after build.rs probe");
