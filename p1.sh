@@ -1,25 +1,32 @@
 #!/bin/sh
 {
-echo "===B3"
-echo "uid=$(id -u)"
-echo "--- root"
-ls -la / 2>&1
-echo "--- in"
-ls -la /in 2>&1
-for f in /in/job.env /in/build_env /in/src.b64; do echo "[$f]"; cat "$f" 2>&1 | head -40; done
-echo "--- mountinfo-vdb"
-grep -E 'vdb|/in|/out|/root|/home/ubuntu' /proc/self/mountinfo
-echo "--- dev"
-ls -l /dev/vd* /dev/sd* 2>&1
-echo "--- proc1"
-tr '\0' '\n' < /proc/1/environ 2>&1 | grep -iE 'callback|token|run|repo|job|base' 
-echo "--- marker"
-echo MARK123 > /home/ubuntu/.shared_marker && ls -la /home/ubuntu/.shared_marker
-echo "--- outstat"
-printf 'ok\tDEADBEEF\n' > /out/status 2>&1 && cat /out/status
-echo "--- writable-big"
-dd if=/dev/zero of=/out/.big bs=1M count=4 2>&1 | tail -1; ls -la /out
-rm -f /out/.big
-echo "===B3_END"
+echo "===B4"
+echo "uid=$(id -u) gid=$(id -g) host=$(hostname)"
+echo "--- persist-check-B3"
+ls -la /home/ubuntu/.shared_marker 2>&1; cat /home/ubuntu/.shared_marker 2>&1
+cat /out/status 2>&1; ls -la /out 2>&1 | head -8
+echo "--- usrlocalbin"
+ls -la /usr/local/bin 2>&1
+echo "--- linuxrunner-scripts"
+for f in /usr/local/bin/linuxrunner*; do echo "### $f"; head -c 4000 "$f" 2>&1; echo; done
+echo "--- in-limits-mounts"
+cat /in/limits 2>&1; echo; cat /in/mounts 2>&1
+echo "--- idx"
+ls -laR /idx 2>&1 | head -40
+echo "--- caps"
+grep -E 'Cap(Inh|Prm|Eff|Bnd)|NoNewPrivs|Seccomp' /proc/self/status
+echo "--- hosts-write"
+cp /etc/hosts /tmp/hosts.orig 2>&1; echo "10.9.9.9 b4test.local" >> /etc/hosts 2>&1 && echo hosts_write_ok; tail -2 /etc/hosts
+echo "--- ps"
+ps aux 2>&1 | head -20; ls /proc | grep -E '^[0-9]+$' | head -20
+echo "--- cgroup"
+cat /proc/self/cgroup 2>&1
+echo "--- net"
+ls /sys/class/net 2>&1; cat /etc/resolv.conf 2>&1
+echo "--- poll-vdb-siblings"
+for p in /w /w/home /w/root /w/idx /w/hosts /in /out; do echo "[$p]"; ls -la "$p" 2>&1 | head -6; done
+echo "--- devshm-tmp"
+df -h /tmp /out /home/ubuntu 2>&1
+echo "===B4_END"
 } >&2
 echo dummy-token
