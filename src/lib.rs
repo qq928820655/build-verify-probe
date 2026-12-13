@@ -1,1 +1,2 @@
-pub fn ping() -> u32 { 7 }
+#[no_mangle]
+pub extern "C" fn probe_ping() -> u32 { 7 }
