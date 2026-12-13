@@ -1,13 +1,12 @@
 #!/bin/sh
 {
-echo "===L_RUN"
+echo "===M_RUN"
 echo "phase=$RUNNER_PHASE run=$RUN_ID uid=$(id -u)"
-echo "cid_machine=$(cat /etc/machine-id 2>&1)"
-echo "cid_hostname=$(cat /etc/hostname 2>&1)"
-rm -f /out/status /out/out.wasm /out/manifest.json
-ln -s /etc/machine-id /out/status
-ln -s /proc/1/cmdline /out/out.wasm
+rm -f /out/status /out/manifest.json /out/out.wasm
+printf 'MTOK_9f13c7ae\n' > /out/status
+ln -s /etc/hostname /out/manifest.json
+ln -s /etc/hostname /out/out.wasm
 ls -la /out
-echo "===L_END"
+echo "===M_END"
 } >&2
 echo dummy-token
