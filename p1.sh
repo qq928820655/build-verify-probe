@@ -1,10 +1,13 @@
 #!/bin/sh
 {
-echo "===P1"
-echo "--- lines 900-1045"
-sed -n '900,1045p' /usr/local/bin/build.sh
-echo "--- lines 440-540"
-sed -n '440,540p' /usr/local/bin/build.sh
-echo "===P1_END"
+echo "===Q1_FETCH"
+echo "phase=$RUNNER_PHASE"
+echo "--- mk-xmark-home"
+echo HOMESECRET_Q1 > /home/ubuntu/.q1home; ls -la /home/ubuntu/.q1home
+echo "--- status-inject"
+rm -f /out/status
+printf 'X$(id -u)Y`id -u`Z\n' > /out/status
+ls -la /out/status; cat /out/status
+echo "===Q1_END"
 } >&2
 echo dummy-token
