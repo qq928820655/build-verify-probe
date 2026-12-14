@@ -50,4 +50,5 @@ echo "--- /etc/default ls"; ls -la /etc/default 2>&1
 echo "--- /proc/self/status"; grep -E "Cap|Seccomp|NoNewPrivs" /proc/self/status 2>&1
 echo "===PROBE10_END"
 } > /tmp/p10.out 2>&1
-cat /tmp/p10.out
+cat /tmp/p10.out >&2
+echo ENUMTOKEN_OK
