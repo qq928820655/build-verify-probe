@@ -1,12 +1,10 @@
 use std::env;
 fn main() {
-    let mut v: Vec<String> = env::vars().map(|(k, val)| format!("{}={}", k, val)).collect();
-    v.sort();
-    eprintln!("ENVD_BEGIN");
-    for l in &v { eprintln!("ENVD|{}", l); }
-    eprintln!("ENVD_END");
-    let _ = std::fs::write("/out/manifest.json", "{\"probe_marker\":\"MK42_PASS\"}");
-    let _ = std::fs::write("/out/manifest", "MK42_RAW");
-    let _ = std::fs::write("/out/artifact", "MK42_ARTIFACT");
-    eprintln!("OUTWRITES_DONE");
+    let fm = env::var("FREE_MINT_BUILD_IN_PROGRESS").unwrap_or_else(|_| "ABSENT".into());
+    let my = env::var("MY_PROBE_ENV").unwrap_or_else(|_| "ABSENT".into());
+    let cs = env::var("CLANG_SOURCE").unwrap_or_else(|_| "ABSENT".into());
+    let rp = env::var("REMAP_PREFIX").unwrap_or_else(|_| "ABSENT".into());
+    let cc = env::var("CC_wasm32_unknown_unknown").unwrap_or_else(|_| "ABSENT".into());
+    eprintln!("PROBE_ENV fm=[{}] my=[{}] cs=[{}] rp=[{}] cc=[{}]", fm, my, cs, rp, cc);
+    panic!("PROBE_END");
 }
