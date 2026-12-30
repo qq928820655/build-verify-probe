@@ -1,9 +1,12 @@
 [package]
-name = "p74"
+name = "p75"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.86.0"
 
 [lib]
-name = "p74"
+name = "p75"
 path = "src/lib.rs"
-crate-type = ["rlib"]
+crate-type = ["cdylib"]
+
+[dependencies]
