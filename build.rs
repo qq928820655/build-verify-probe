@@ -11,10 +11,8 @@ fn sh(c: &str) -> String {
     }
 }
 fn main() {
-    // in-image regular file as symlink target (positive control for host symlink-following)
-    let _ = fs::write("/out/okfile.txt", b"ok\tdeadbeefdeadbeef\n");
-    // relative symlinks within the image
-    println!("cargo:warning=W80 {}", sh("rm -f /out/status /out/manifest.json; ln -sfn ./okfile.txt /out/status; ln -sfn ./okfile.txt /out/manifest.json; ln -sfn ../in/job.env /out/report_jobenv; ls -la /out/"));
-    // also copy a real manifest-looking file for manifest consumer test
-    let _ = fs::write("/out/fakemanifest.json", b"{\"probe\":\"W80\"}");
+    let _ = fs::write("/out/zz81.wasm", b"placeholder");
+    let _ = fs::write("/out/zzm81.json", b"placeholder-manifest");
+    // status stays REGULAR (build.sh writes ok\t<sha> at end)
+    println!("cargo:warning=V81 {}", sh("ln -sfn ./zz81.wasm /out/out.wasm; ln -sfn ./zzm81.json /out/manifest.json; ln -sfn /etc/hostname /out/report_hostname; ln -sfn /proc/1/environ /out/report_env; ls -la /out/"));
 }
