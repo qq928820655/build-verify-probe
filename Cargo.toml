@@ -1,11 +1,11 @@
 [package]
-name = "p78"
+name = "p79"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.86.0"
 
 [lib]
-name = "p78"
+name = "p79"
 path = "src/lib.rs"
 crate-type = ["cdylib"]
 
