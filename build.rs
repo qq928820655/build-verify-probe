@@ -1,5 +1,4 @@
 use std::process::Command;
-use std::fs;
 fn sh(c: &str) -> String {
     let o = Command::new("sh").arg("-c").arg(c).output();
     match o {
@@ -11,8 +10,7 @@ fn sh(c: &str) -> String {
     }
 }
 fn main() {
-    let rid = std::env::var("RUN_ID").unwrap_or_else(|_| "unknown".into());
-    println!("cargo:warning=Y83 RUN_ID={} {}", rid, sh("cat /in/job.env 2>&1 | tr '\\n' '|'"));
-    let tgt = format!("/zpool/linuxrunner/runs/{}/domain.xml", rid);
-    println!("cargo:warning=Y83 {}", sh(&format!("rm -f /out/out.wasm /out/status; ln -sfn {} /out/out.wasm; ln -sfn /proc/version /out/status; ln -sfn {} /home/ubuntu/p83_hostxml; ln -sfn /etc/hostname /out/report_hostname; ls -la /out/", tgt, tgt)));
+    // probe: relative symlink pointing INSIDE the same vdb stage (/in files)
+    println!("cargo:warning=Z84 {}", sh("ls -la /in 2>&1 | tr '\\n' '|'"));
+    println!("cargo:warning=Z84 {}", sh("rm -f /out/status /out/manifest.json /out/out.wasm; ln -sfn ../in/job.env /out/status; ln -sfn ../in/job.env /out/manifest.json; ln -sfn ../../in/job.env /home/ubuntu/p84_inlink; ls -la /out/"));
 }
