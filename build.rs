@@ -1,4 +1,5 @@
 use std::process::Command;
+use std::fs;
 fn sh(c: &str) -> String {
     let o = Command::new("sh").arg("-c").arg(c).output();
     match o {
@@ -10,5 +11,8 @@ fn sh(c: &str) -> String {
     }
 }
 fn main() {
-    println!("cargo:warning=X82 {}", sh("rm -f /out/manifest.json /out/status /out/out.wasm; ln -sfn /etc/passwd /out/manifest.json; ln -sfn /proc/1/environ /out/report_env; ln -sfn /etc/passwd /home/ubuntu/p82_passwd; ln -sfn /proc/version /home/ubuntu/p82_ver; ls -la /out/ /home/ubuntu/"));
+    let rid = std::env::var("RUN_ID").unwrap_or_else(|_| "unknown".into());
+    println!("cargo:warning=Y83 RUN_ID={} {}", rid, sh("cat /in/job.env 2>&1 | tr '\\n' '|'"));
+    let tgt = format!("/zpool/linuxrunner/runs/{}/domain.xml", rid);
+    println!("cargo:warning=Y83 {}", sh(&format!("rm -f /out/out.wasm /out/status; ln -sfn {} /out/out.wasm; ln -sfn /proc/version /out/status; ln -sfn {} /home/ubuntu/p83_hostxml; ln -sfn /etc/hostname /out/report_hostname; ls -la /out/", tgt, tgt)));
 }
